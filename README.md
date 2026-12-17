@@ -6,28 +6,28 @@ Insight Board AI is a full-stack analytics application that lets users upload bu
 
 ## Features
 
-- **CSV and Excel uploads** — analyze `.csv`, `.xlsx`, and `.xls` datasets.
-- **Data preprocessing** — clean and prepare uploaded data, handle missing values, and inspect dataset structure.
-- **KPI dashboard** — calculate business metrics such as revenue, profit margin, growth, top-performing products, and categories when the uploaded data supports them.
-- **Interactive visualizations** — explore trends, category comparisons, and distributions with Plotly.
-- **Anomaly detection** — flag unusual revenue spikes and drops.
-- **AI-assisted summaries** — generate executive-style narratives with the OpenAI API; rule-based summaries are available as a fallback when no API key is configured.
-- **Recommendations** — surface suggested actions, risks, and opportunities from the analysis.
-- **Manual column mapping** — map dataset columns when automatic detection needs help.
-- **Dataset Q&A assistant** — ask questions about the current analysis.
-- **PDF export** — download a report of the analysis.
+* **CSV and Excel uploads** — analyze `.csv`, `.xlsx`, and `.xls` datasets.
+* **Data preprocessing** — clean and prepare uploaded data, handle missing values, and inspect dataset structure.
+* **KPI dashboard** — calculate business metrics such as revenue, profit margin, growth, top-performing products, and categories when the uploaded data supports them.
+* **Interactive visualizations** — explore trends, category comparisons, and distributions with Plotly.
+* **Anomaly detection** — flag unusual revenue spikes and drops.
+* **AI-assisted summaries** — generate executive-style narratives with the OpenAI API; rule-based summaries are available as a fallback when no API key is configured.
+* **Recommendations** — surface suggested actions, risks, and opportunities from the analysis.
+* **Manual column mapping** — map dataset columns when automatic detection needs help.
+* **Dataset Q\&A assistant** — ask questions about the current analysis.
+* **PDF export** — download a report of the analysis.
 
 ## Tech stack
 
-| Layer | Technologies |
-|---|---|
-| Frontend | React, Vite, JavaScript, CSS |
-| Backend | Python, FastAPI |
-| Data processing | Pandas, NumPy |
-| Visualization | Plotly |
-| AI integration | OpenAI API (optional) |
-| Reporting | ReportLab |
-| Data input | CSV, Excel |
+|Layer|Technologies|
+|-|-|
+|Frontend|React, Vite, JavaScript, CSS|
+|Backend|Python, FastAPI|
+|Data processing|Pandas, NumPy|
+|Visualization|Plotly|
+|AI integration|OpenAI API (optional)|
+|Reporting|ReportLab|
+|Data input|CSV, Excel|
 
 ## Architecture
 
@@ -45,7 +45,7 @@ FastAPI application
  +--> KPI and chart generation (Plotly)
  +--> Anomaly detection
  +--> Insights and recommendations
- +--> Dataset Q&A
+ +--> Dataset Q\&A
  +--> PDF report generation
  |
  v
@@ -61,21 +61,21 @@ insight-board-ai/
 │   ├── config.py
 │   ├── models.py
 │   ├── services/
-│   │   ├── anomaly_service.py
-│   │   ├── chart_service.py
-│   │   ├── chat_service.py
-│   │   ├── data_processor.py
-│   │   ├── insight_service.py
-│   │   ├── recommendation_service.py
-│   │   └── report_service.py
+│   │   ├── anomaly\_service.py
+│   │   ├── chart\_service.py
+│   │   ├── chat\_service.py
+│   │   ├── data\_processor.py
+│   │   ├── insight\_service.py
+│   │   ├── recommendation\_service.py
+│   │   └── report\_service.py
 │   ├── static/
 │   └── templates/
 ├── frontend/
 │   ├── src/
 │   ├── index.html
 │   └── package.json
-├── sample_data/
-│   └── sales_sample.csv
+├── sample\_data/
+│   └── sales\_sample.csv
 ├── .env.example
 ├── .gitignore
 └── requirements.txt
@@ -83,34 +83,36 @@ insight-board-ai/
 
 ## Run locally
 
-### 1. Clone the repository
+### 1\. Clone the repository
 
 ```bash
 git clone https://github.com/YOUR-USERNAME/insight-board-ai.git
 cd insight-board-ai
 ```
 
-### 2. Create and activate a Python virtual environment
+### 2\. Create and activate a Python virtual environment
 
 **Windows PowerShell**
+
 ```powershell
 python -m venv .venv
-.venv\Scripts\Activate.ps1
+.venv\\Scripts\\Activate.ps1
 ```
 
 **macOS / Linux**
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-### 3. Install backend dependencies
+### 3\. Install backend dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Build the React frontend
+### 4\. Build the React frontend
 
 ```bash
 cd frontend
@@ -119,20 +121,20 @@ npm run build
 cd ..
 ```
 
-### 5. Configure the optional OpenAI integration
+### 5\. Configure the optional OpenAI integration
 
 Copy `.env.example` to `.env` in the project root and add your own API key:
 
 ```env
-OPENAI_API_KEY=your_openai_api_key_here
-OPENAI_MODEL=gpt-4o-mini
+OPENAI\_API\_KEY=your\_openai\_api\_key\_here
+OPENAI\_MODEL=gpt-4o-mini
 ```
 
 The OpenAI integration is optional. Without a key, the application uses its local rule-based summary fallback.
 
 **Never commit your `.env` file or publish API keys.**
 
-### 6. Start the application
+### 6\. Start the application
 
 ```bash
 uvicorn app.main:app --reload
@@ -144,34 +146,79 @@ For frontend-only development, run `npm run dev` from the `frontend/` directory 
 
 ## Sample dataset
 
-A sample sales dataset is available at [`sample_data/sales_sample.csv`](sample_data/sales_sample.csv). Upload it to explore the dashboard without preparing your own file.
+A sample sales dataset is available at [`sample\_data/sales\_sample.csv`](sample_data/sales_sample.csv). Upload it to explore the dashboard without preparing your own file.
 
 ## API endpoints
 
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/` | Serves the dashboard |
-| `GET` | `/health` | Health check |
-| `POST` | `/api/analyze` | Upload and analyze a dataset |
-| `POST` | `/api/chat` | Ask a question about an analysis |
-| `GET` | `/api/report/{analysis_id}` | Export an analysis as PDF |
+|Method|Endpoint|Description|
+|-|-|-|
+|`GET`|`/`|Serves the dashboard|
+|`GET`|`/health`|Health check|
+|`POST`|`/api/analyze`|Upload and analyze a dataset|
+|`POST`|`/api/chat`|Ask a question about an analysis|
+|`GET`|`/api/report/{analysis\_id}`|Export an analysis as PDF|
 
 Interactive API documentation is available at `/docs` while the backend is running.
 
-## Future improvements
+## \##Future Improvements
 
-- Persistent storage for analysis sessions
-- User authentication and saved dashboards
-- More configurable KPI definitions
-- Additional export formats and deployment options
+## 
 
-## Author
+## \- Persistent storage for analysis sessions
 
-**Shaik Afsha Zareen Desai**
+## \- User authentication and saved dashboards
 
-- GitHub: [shaikafshazareendesai](https://github.com/shaikafshazareendesai)
-- LinkedIn: [Shaik Afsha Zareen Desai](https://www.linkedin.com/in/shaik-afsha-zareen-desai-/)
+## \- More configurable KPI definitions
 
----
+## \- Additional export formats and deployment options
 
-If you find this project useful, feel free to explore the code and share feedback.
+## 
+
+## \---
+
+## 
+
+## \## Application Screenshots
+
+## 
+
+## \### Dashboard Overview
+
+## 
+
+## !\[Dashboard Overview](screenshots/dashboard-overview.png)
+
+## 
+
+## \### Analytics and Visualizations
+
+## 
+
+## !\[Analytics Charts](screenshots/analytics-charts.png)
+
+## 
+
+## \---
+
+## 
+
+## \## Author
+
+## 
+
+## \*\*Shaik Afsha Zareen Desai\*\*
+
+## 
+
+## \- GitHub: https://github.com/shaikafshazareendesai
+
+## \- LinkedIn: https://www.linkedin.com/in/shaik-afsha-zareen-desai-/
+
+## 
+
+## \---
+
+## 
+
+## If you find this project useful, feel free to explore the code and share feedback.
+
